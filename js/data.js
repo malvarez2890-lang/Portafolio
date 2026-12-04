@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "29";
+window.SITE_VERSION = "30";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -843,7 +843,7 @@ window.BIM = {
     {
       title: "MOBILABs",
       sub: "Herramienta gratuita",
-      text: "Diseñador de muebles a medida: eliges el tipo de mueble, ajustas las medidas y lo ves en 3D. Calcula el despiece, el plan de corte sobre planchas estándar y la lista de materiales y herrajes para comprar.",
+      text: "Diseñador de muebles a medida con 20 tipos de mueble: eliges uno, ajustas las medidas y lo ves en 3D. Calcula el despiece, el plan de corte sobre planchas estándar y la lista de materiales y herrajes para comprar. Se puede probar sin cuenta y trae un asistente, Don Viruta, que guía el diseño.",
       img: "img/bim/mobilabs.jpg",
       url: "https://mobilabs.elbunkerservers.com/"
     },
