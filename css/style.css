@@ -198,3 +198,30 @@ a.work .go { font-weight: 500; }
 
 /* En el Perfil la justificación va sin guiones automáticos */
 .perfil .lead, .perfil .row p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* ───── Formato editorial de proyecto (referencia: triangular.cl) ───── */
+.rf { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); padding-top: clamp(20px, 3.5vw, 44px); }
+.rf-l { padding-right: 24px; }
+.rf-h { display: grid; grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); align-items: baseline; gap: 0 16px; padding-top: clamp(0px, 3vw, 40px); }
+.rf-h h1 { font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -.03em; }
+.rf-k { color: var(--muted); font-size: 13px; }
+.rf-f { display: grid; grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); gap: 0 16px; margin: clamp(28px, 4vw, 52px) 0 clamp(36px, 5vw, 64px); color: var(--muted); font-size: 13px; line-height: 1.55; }
+.rf-f > div { min-width: 0; }
+.bq { margin-bottom: clamp(36px, 5vw, 72px); }
+.bq-im { display: flex; gap: var(--gap); align-items: stretch; }
+.bq-im figure { margin: 0; flex: var(--ar, 1) 1 0; min-width: 0; cursor: zoom-in; }
+.bq-im img { width: 100%; height: 100%; object-fit: cover; display: block; background: #f4f4f4; }
+.bq-im.one figure { flex: 1 1 100%; }
+.bq-im.one img { height: auto; object-fit: initial; }
+.bq-tx { display: grid; grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); gap: 0 16px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
+.bq-t { color: var(--muted); }
+.bq-tx p { max-width: 62ch; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.rf .pager { margin-top: 24px; }
+@media (max-width: 820px) {
+  .rf { grid-template-columns: 1fr; }
+  .rf-l { padding-right: 0; }
+  .rf-h, .rf-f, .bq-tx { grid-template-columns: 1fr; gap: 6px; }
+  .bq-im { flex-direction: column; }
+  .bq-im figure { flex: none; }
+  .bq-im img { height: auto; }
+}

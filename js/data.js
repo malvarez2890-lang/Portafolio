@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "22";
+window.SITE_VERSION = "23";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -8,7 +8,77 @@ window.PROJECTS = [
     // rows: filas de la galería (números de imagen). ar: proporción ancho/alto de cada imagen, para alinear las alturas de cada fila.
     rows: [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10], [11], [12], [13]],
     ar: { 1: 1.339, 2: 1.339, 3: 1.25, 4: 1.25, 5: 1.25, 6: 1.339, 7: 1.25, 8: 1.339, 9: 0.8, 10: 1.41, 11: 1.41, 12: 1.41, 13: 1.41 },
-    ficha: {"struct": "Acero y panel SIP", "colab": "Natalia Herrera"},
+    ficha: {"struct": "Acero y panel SIP", "colab": "Natalia Herrera", "sup": "173 m² útiles", "arq": "Matías Álvarez C. y Natalia Herrera"},
+    // bloques: formato editorial (título del bloque, imágenes y párrafo). Si existe, reemplaza a "rows" y "text".
+    bloques: [
+      {
+        "t": "Exterior.",
+        "imgs": [
+          1
+        ],
+        "p": "La casa se organiza en tres cuerpos de cubierta inclinada que se articulan en ángulo. Los paños vidriados abren los recintos hacia el jardín, y el piso elevado sobre el terreno natural deja la vivienda apoyada con suavidad en el paisaje."
+      },
+      {
+        "t": "Piscina y terrazas.",
+        "imgs": [
+          2,
+          3
+        ],
+        "p": "Los cuerpos se articulan en torno a las terrazas y la piscina, que hacen de patio común de la vivienda. Un volumen reúne el estacionamiento cubierto y los recintos de servicio."
+      },
+      {
+        "t": "Materialidad.",
+        "imgs": [
+          4,
+          5
+        ],
+        "p": "Estructura de acero y panel SIP, con revestimiento vertical de WPC color negro. La cubierta y el revestimiento oscuros contrastan con las superficies vidriadas y con la madera de terrazas y aleros."
+      },
+      {
+        "t": "Interiores.",
+        "imgs": [
+          6,
+          7
+        ],
+        "p": "Cocina, comedor y living comparten un mismo espacio, abierto hacia la terraza y la piscina. La luz natural entra por los grandes ventanales y llega hasta el fondo de los recintos."
+      },
+      {
+        "t": "Dormitorio y axonométrica.",
+        "imgs": [
+          8,
+          9
+        ],
+        "p": "El dormitorio principal se ubica junto a las áreas públicas. La axonométrica muestra los tres cuerpos, su orientación en el terreno y las curvas de nivel del sitio."
+      },
+      {
+        "t": "Planta de arquitectura y emplazamiento.",
+        "imgs": [
+          10
+        ],
+        "p": "La planta distribuye los recintos en los tres cuerpos: el estacionamiento y los servicios, las áreas sociales con el dormitorio principal, y los dormitorios con un estar girado en diagonal hacia el terreno."
+      },
+      {
+        "t": "Elevaciones y cuadro de superficies.",
+        "imgs": [
+          11
+        ],
+        "p": "Las elevaciones muestran cómo se leen los tres cuerpos desde cada lado y cómo se adaptan al terreno. El cuadro de superficies entrega el detalle de cada recinto."
+      },
+      {
+        "t": "Cortes y escantillón.",
+        "imgs": [
+          12
+        ],
+        "p": "Los cortes muestran la estructura elevada sobre el terreno, las alturas interiores y la inclinación de las cubiertas. El escantillón detalla el encuentro de muro, piso y cubierta."
+      },
+      {
+        "t": "Planta de cubierta y cortes.",
+        "imgs": [
+          13
+        ],
+        "p": "La planta de cubierta resume las pendientes y los encuentros entre los tres cuerpos, acompañada de más cortes y elevaciones."
+      }
+    ],
     text: ["Vivienda de un nivel en el Haras de Huilquilemu, organizada en tres cuerpos de cubierta inclinada que se articulan en torno a terrazas y una piscina. Un volumen reúne el estacionamiento cubierto y los recintos de servicio; otro, la cocina, el comedor, el living y el dormitorio principal; y un tercero, girado en diagonal hacia el terreno, los dormitorios y un estar.", "Estructura de acero y panel SIP, con revestimiento vertical de WPC color negro, amplios paños vidriados hacia el jardín y la terraza, y el piso elevado sobre el terreno natural. Suma 173 m² útiles. Se presentan renders exteriores e interiores, axonométrica, planta, elevaciones, cortes, escantillón y cuadros de superficies."]
   },
   { slug: "vivienda-ac", title: "Vivienda AC", type: "Habitacional · Vivienda", place: "Mariposas, San Clemente", year: "2026", n: 21,

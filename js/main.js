@@ -80,12 +80,35 @@
   }
 
   /* ───── Proyecto ───── */
+  /* Formato editorial (como triangular.cl): texto a la derecha, cada bloque con su título, imágenes y párrafo. */
+  function projectRef(p, G, prev, next) {
+    var f = p.ficha || {}, kind = p.type.split(" · ")[1] || p.type;
+    var l = [["Ubicación", p.place], ["Fecha", p.year], ["Superficie", f.sup], ["Estado", f.estado]].filter(function (r) { return r[1]; });
+    var r = [["Arquitectos", f.arq], ["Estructura", f.struct]].filter(function (x) { return x[1]; });
+    var li = function (a) { return a.map(function (x) { return "<div>" + x[0] + ": " + esc(x[1]) + "</div>"; }).join(""); };
+    var blocks = p.bloques.map(function (b) {
+      var one = b.imgs.length === 1;
+      var figs = b.imgs.map(function (k) {
+        var ar = p.ar && p.ar[k];
+        return '<figure data-i="' + (k - 1) + '"' + (ar ? ' style="--ar:' + ar + '"' : "") + '><img src="' + (one ? full(p, k) : src(p, k)) + '" alt="' + esc(p.title) + " — " + esc(b.t) + '" loading="lazy"></figure>';
+      }).join("");
+      return '<div class="bq"><div class="bq-im jrow' + (one ? " one" : "") + '">' + figs + '</div><div class="bq-tx"><span class="bq-t">' + esc(b.t) + '</span><p>' + esc(b.p) + "</p></div></div>";
+    }).join("");
+    app.innerHTML =
+      '<section class="rf"><div class="rf-l"><a class="back" href="#/' + (isSvc(p) ? "planimetria" : "") + '">← ' + (isSvc(p) ? esc(S.title) : "Proyectos") + '</a></div>' +
+      '<div class="rf-r"><div class="rf-h"><h1>' + esc(p.title) + '.</h1><span class="rf-k">' + esc([p.year, kind].filter(Boolean).join(" — ")) + "</span></div>" +
+      '<div class="rf-f"><div>' + li(l) + "</div><div>" + li(r) + "</div></div>" + blocks +
+      '<nav class="pager"><a href="#/p/' + prev.slug + '">← Anterior<small>' + esc(prev.title) + '</small></a><a class="r" href="#/p/' + next.slug + '">Siguiente →<small>' + esc(next.title) + "</small></a></nav></div></section>";
+    app.querySelectorAll("figure").forEach(function (fg) { fg.addEventListener("click", function () { openLb(p, +fg.dataset.i); }); });
+  }
+
   function project(slug) {
     var all = P.find(function (q) { return q.slug === slug; });
     if (!all) return home();
     var G = isSvc(all) ? SVC : OWN, i = G.indexOf(all);
     var p = all, prev = G[(i - 1 + G.length) % G.length], next = G[(i + 1) % G.length];
     document.title = p.title + " — Matías Álvarez Cifuentes";
+    if (p.bloques) return projectRef(p, G, prev, next);
     var f = p.ficha || {};
     var rows = [["Tipo", p.type.replace(" · ", " — ")], ["Lugar", p.place], ["Año", p.year], ["Estructura", f.struct], ["Estado", f.estado], ["Con", f.colab], ["Autoría", f.autor], ["Contexto", f.contexto], ["Mi rol", f.rol]]
       .filter(function (r) { return r[1]; });
