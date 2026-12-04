@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "28";
+window.SITE_VERSION = "29";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -816,7 +816,7 @@ window.CONTACT = {
 
 // Sección "BIM + IA": trabajos del curso y trabajos personales (enlaces externos).
 window.BIM = {
-  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y tres herramientas propias: un visor de modelos IFC, un diseñador de muebles a medida y un planificador de proyectos.",
+  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y cuatro herramientas propias: un visor de modelos IFC, un diseñador de muebles a medida, un planificador de proyectos y una plataforma de gestión por profesión.",
   course: {
     name: "Workshop BIM + Claude IA",
     org: "The BIM Co-Work",
@@ -853,6 +853,13 @@ window.BIM = {
       text: "Planificador de proyectos con diagrama de Gantt, calendario laboral, línea base y ruta crítica, además de recursos y costos. Simple como una hoja de cálculo: funciona sin internet y exporta a Excel (.csv) y a MS Project (.xml).",
       img: "img/bim/trazo.jpg",
       url: "https://trazo.elbunkerservers.com/"
+    },
+    {
+      title: "SpazioLabs",
+      sub: "Plataforma web",
+      text: "Plataforma para crear un sistema de gestión adaptado a cada profesión en pocos minutos: eliges tu profesión, partes desde una plantilla y adaptas cada detalle, sin programar. La plantilla de arquitectura incluye proyectos, clientes, tareas, calendario y documentos.",
+      img: "img/bim/spaziolabs.jpg",
+      url: "https://spaziolabs.elbunkerservers.com/"
     }
   ]
 };
