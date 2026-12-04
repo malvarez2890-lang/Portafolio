@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "26";
+window.SITE_VERSION = "27";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -7,7 +7,7 @@ window.PROJECTS = [
     slug: "haras-huilquilemu", title: "Vivienda Haras de Huilquilemu", type: "Habitacional · Vivienda", place: "Haras de Huilquilemu, Talca", year: "2026", n: 13,
     // rows: filas de la galería (números de imagen). ar: proporción ancho/alto de cada imagen, para alinear las alturas de cada fila.
     rows: [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10], [11], [12], [13]],
-    ar: { 1: 1.339, 2: 1.339, 3: 1.25, 4: 1.25, 5: 1.25, 6: 1.339, 7: 1.25, 8: 1.339, 9: 0.8, 10: 1.41, 11: 1.41, 12: 1.41, 13: 1.41 },
+    ar: {1: 1.339, 2: 1.339, 3: 1.25, 4: 1.25, 5: 1.25, 6: 1.339, 7: 1.25, 8: 1.339, 9: 0.8, 10: 1.412, 11: 1.412, 12: 1.412, 13: 1.412},
     ficha: {"struct": "Acero y panel SIP", "sup": "173 m² útiles", "arq": "Matías Álvarez Cifuentes y Natalia Herrera"},
     // bloques: formato editorial (título del bloque, imágenes y párrafo). Si existe, reemplaza a "rows" y "text".
     bloques: [
@@ -83,7 +83,7 @@ window.PROJECTS = [
   },
   { slug: "vivienda-ac", title: "Vivienda AC", type: "Habitacional · Vivienda", place: "Mariposas, San Clemente", year: "2026", n: 21,
     rows: [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15], [16, 17], [18], [19], [20], [21]],
-    ar: {1: 1.778, 2: 1.778, 3: 1.778, 4: 1.778, 5: 1.778, 6: 1.778, 7: 1.778, 8: 1.778, 9: 1.778, 10: 1.778, 11: 1.778, 12: 1.778, 13: 1.778, 14: 1.778, 15: 1.778, 16: 1.778, 17: 1.778, 18: 1.674, 19: 1.674, 20: 1.674, 21: 1.674},
+    ar: {1: 1.778, 2: 1.778, 3: 1.778, 4: 1.778, 5: 1.778, 6: 1.778, 7: 1.778, 8: 1.778, 9: 1.778, 10: 1.778, 11: 1.778, 12: 1.778, 13: 1.778, 14: 1.778, 15: 1.778, 16: 1.778, 17: 1.778, 18: 1.679, 19: 1.679, 20: 1.679, 21: 1.679},
     ficha: {"struct": "Acero y panel SIP", "estado": "Obra construida", "arq": "Matías Álvarez Cifuentes"},
     bloques: [
       {
@@ -246,7 +246,7 @@ window.PROJECTS = [
   {
     slug: "tiny-house", title: "Tiny House", type: "Habitacional · Tiny house", place: "Vilches, San Clemente", year: "2025", n: 9,
     rows: [[1], [2, 3], [4], [5], [6], [7], [8], [9]],
-    ar: {1: 1.5, 2: 1.5, 3: 0.667, 4: 1.674, 5: 1.674, 6: 1.674, 7: 1.674, 8: 1.674, 9: 1.674},
+    ar: {1: 1.5, 2: 1.5, 3: 0.667, 4: 1.674, 5: 1.677, 6: 1.677, 7: 1.677, 8: 1.677, 9: 1.677},
     ficha: {"struct": "Tabiquería de madera sobre pilares de madera", "estado": "Obra construida", "sup": "34 m²", "arq": "Matías Álvarez Cifuentes y Natalia Herrera"},
     bloques: [
       {
@@ -542,7 +542,7 @@ window.PROJECTS = [
   {
     slug: "oficina-408", group: "planimetria", title: "Oficina 408", type: "Regularización · Oficina", place: "Talca", year: "2026", n: 4,
     rows: [[1, 2], [3], [4]],
-    ar: {1: 1.463, 2: 1.532, 3: 1.415, 4: 1.415},
+    ar: {1: 1.463, 2: 1.532, 3: 1.425, 4: 1.425},
     ficha: {"sup": "91 m² edificados", "rol": "Regularización de planimetría", "arq": "Matías Álvarez Cifuentes"},
     bloques: [
       {
@@ -604,7 +604,7 @@ window.PROJECTS = [
   {
     slug: "centro-comercial", group: "planimetria", title: "Centro Comercial", type: "Equipamiento · Centro comercial", place: "Talca", year: "2026", n: 11,
     rows: [[1], [2, 3], [4, 5], [6], [7], [8], [9], [10], [11]],
-    ar: {1: 1.631, 2: 0.777, 3: 0.819, 4: 1.447, 5: 0.413, 6: 1.413, 7: 1.413, 8: 1.413, 9: 1.413, 10: 1.413, 11: 1.413},
+    ar: {1: 1.631, 2: 0.777, 3: 0.819, 4: 1.447, 5: 0.413, 6: 1.412, 7: 1.412, 8: 1.48, 9: 1.412, 10: 1.412, 11: 1.412},
     ficha: {"autor": "Spreaad Arquitectos, arq. Blanca Zúñiga", "rol": "Modelación BIM", "sup": "395 m² útiles"},
     bloques: [
       {
@@ -678,7 +678,7 @@ window.PROJECTS = [
   {
     slug: "diplomado-bim", group: "planimetria", title: "Vivienda Colectiva — Diplomado BIM", type: "Diplomado · Vivienda colectiva", place: "Santiago", year: "2025", n: 6,
     rows: [[1], [2], [3], [4], [5], [6]],
-    ar: {1: 1.9, 2: 1.244, 3: 1.244, 4: 1.244, 5: 1.244, 6: 1.244},
+    ar: {1: 1.9, 2: 1.245, 3: 1.245, 4: 1.245, 5: 1.245, 6: 1.245},
     ficha: {"rol": "Modelación y documentación BIM", "contexto": "Entrega final del Diplomado BIM Arquitectura UC"},
     bloques: [
       {
