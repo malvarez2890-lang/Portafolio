@@ -190,3 +190,8 @@ a.work .go { font-weight: 500; }
   #pv { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto; } }
+
+/* Textos corridos justificados, con guiones automáticos para evitar huecos grandes entre palabras */
+.desc p, .page .lead, .intro .lead, .sec .sl, .row p, .course p, a.work p {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+}

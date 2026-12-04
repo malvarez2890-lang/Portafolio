@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "20";
+window.SITE_VERSION = "21";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -95,7 +95,7 @@ window.PROJECTS = [
 window.PROFILE = {
   intro: "Arquitecto titulado de la Universidad de Talca, con más de seis años de experiencia en vivienda, regularizaciones y documentación técnica. Trabajo con metodología BIM, haciendo proyectos propios, regularizaciones y modelando proyectos de otros arquitectos. Hoy me desempeño como arquitecto BIM en el Hospital Regional de Talca.",
   experience: [
-    ["2025 — Actualidad", "Arquitecto BIM", "Hospital Regional de Talca", "Modelado en Revit de la infraestructura interna del hospital y actualización de la planimetría oficial."],
+    ["2025 — Actualidad", "Arquitecto BIM", "Hospital Regional de Talca", "Modelando y proyectando la infraestructura interna del hospital y regularizando la planimetría oficial."],
     ["2023 — 2025", "Arquitecto", "La Provincia SpA, Talca", "Proyectos de vivienda, edificios y equipamiento; regularizaciones y tramitación municipal."],
     ["2023", "Arquitecto revisor (reemplazo)", "SERVIU Región del Maule", "Revisión técnica y normativa de proyectos DS10 y DS19."],
     ["2022", "Arquitecto", "InteredilGroup, Roma", "Proyectos de rehabilitación bajo el Superbonus 110%: eficiencia energética y reducción del riesgo sísmico."],
