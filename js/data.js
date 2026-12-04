@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "19";
+window.SITE_VERSION = "20";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -127,7 +127,7 @@ window.CONTACT = {
 
 // Sección "BIM + IA": trabajos del curso y trabajos personales (enlaces externos).
 window.BIM = {
-  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y dos herramientas propias: un visor de modelos IFC y un diseñador de muebles a medida.",
+  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y tres herramientas propias: un visor de modelos IFC, un diseñador de muebles a medida y un planificador de proyectos.",
   course: {
     name: "Workshop BIM + Claude IA",
     org: "The BIM Co-Work",
@@ -157,6 +157,13 @@ window.BIM = {
       text: "Diseñador de muebles a medida: eliges el tipo de mueble, ajustas las medidas y lo ves en 3D. Calcula el despiece, el plan de corte sobre planchas estándar y la lista de materiales y herrajes para comprar.",
       img: "img/bim/mobilabs.jpg",
       url: "https://mobilabs.elbunkerservers.com/"
+    },
+    {
+      title: "Trazo",
+      sub: "Aplicación web",
+      text: "Planificador de proyectos con diagrama de Gantt, calendario laboral, línea base y ruta crítica, además de recursos y costos. Simple como una hoja de cálculo: funciona sin internet y exporta a Excel (.csv) y a MS Project (.xml).",
+      img: "img/bim/trazo.jpg",
+      url: "https://trazo.elbunkerservers.com/"
     }
   ]
 };
