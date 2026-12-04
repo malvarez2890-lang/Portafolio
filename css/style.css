@@ -273,3 +273,9 @@ body.fx .foot > span:first-child { visibility: hidden; }
 body.fx .foot { border-top: 0; }
 body.hp main { min-height: 0; padding-bottom: 0; }
 body.hp .hm-s { height: clamp(340px, calc(100vh - 235px), 760px); }
+
+/* Menú estático: el enlace activo no cambia de grosor ni de ancho, y la barra de scroll siempre ocupa su sitio */
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+.top nav a, .top nav a.on { font-weight: 400; }
+.top nav a { border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
