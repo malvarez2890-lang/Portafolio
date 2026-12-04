@@ -42,19 +42,44 @@
     return '<a class="ext" href="' + w.url + '" target="_blank" rel="noopener"><span class="t">' + esc(w.title) + '</span><span class="s">' + esc(w.sub) + '</span><span class="arr">↗</span></a>';
   }
 
+  var timer = null;
+  function stopHero() { if (timer) { clearInterval(timer); timer = null; } }
+
+  /* Portada: una imagen grande a la derecha que cambia sola; el nombre queda fijo a la izquierda (como triangular.cl). */
   function home() {
     document.title = "Matías Álvarez Cifuentes — Arquitecto";
+    var slides = OWN.filter(function (p) { return p.slug !== "confluencia"; });
     app.innerHTML =
-      '<section class="intro"><p class="big">Arquitectura de vivienda y modelación BIM.</p><p class="small">Matías Álvarez Cifuentes · Arquitecto BIM · Talca, Chile</p></section>' +
-      '<section><div class="bar"><h2>Proyectos (' + OWN.length + ')</h2><div class="views"><button data-v="img">Imágenes</button><button data-v="list">Índice</button></div></div><div id="plist"></div></section>' +
-      '<section class="sec"><div class="bar"><h2>' + esc(S.title) + '</h2><a href="#/planimetria">Ver todo →</a></div><p class="sl">' + esc(S.lead) + "</p>" + projectList(SVC, "img", false) + "</section>" +
-      '<section class="sec"><div class="bar"><h2>BIM + IA</h2><a href="#/bim">Ver todo →</a></div><div class="jgrid">' + [B.course.works[0]].concat(B.personal).map(extCard).join("") + "</div></section>";
-    var pl = document.getElementById("plist");
-    var draw = function () {
-      pl.innerHTML = projectList(OWN, view, true);
-      app.querySelectorAll(".views button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === view); });
+      '<section class="hm"><div class="hm-l"></div><div class="hm-r"><a class="hm-s" href="#/p/' + slides[0].slug + '" aria-label="Ver proyecto">' +
+      slides.map(function (p, i) { return '<img class="' + (i ? "" : "on") + '" src="' + full(p, 1) + '" alt="' + esc(p.title) + '" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + ">"; }).join("") + "</a>" +
+      '<div class="hm-c"><span class="hm-n"></span><span class="hm-k"></span></div></div></section>';
+    var imgs = app.querySelectorAll(".hm-s img"), link = app.querySelector(".hm-s"), nm = app.querySelector(".hm-n"), kk = app.querySelector(".hm-k"), cur = 0;
+    var set = function (i) {
+      cur = i; imgs.forEach(function (im, j) { im.classList.toggle("on", j === i); });
+      var p = slides[i]; link.href = "#/p/" + p.slug; nm.textContent = p.title + "."; kk.textContent = [p.year, p.place].filter(Boolean).join(" — ");
     };
-    app.querySelectorAll(".views button").forEach(function (b) { b.onclick = function () { view = b.dataset.v; draw(); }; });
+    set(0);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { set((cur + 1) % slides.length); }, 5200);
+  }
+
+  function cat(p) { var t = p.type.split(" · "); return t[0] === "Habitacional" ? (t[1] === "Quincho" ? "Quincho" : "Vivienda") : "Espacio público"; }
+  var catSel = "Todos";
+
+  /* Listado de proyectos: filtros a la izquierda; a la derecha, grilla con estado y lugar arriba, título abajo. */
+  function proyectos() {
+    document.title = "Proyectos — Matías Álvarez Cifuentes";
+    var cats = ["Todos"].concat(OWN.map(cat).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    app.innerHTML =
+      '<section class="pl"><div class="pl-l"><span class="pl-f">Filtrar por categoría:</span>' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + '</div><div class="pl-g" id="plg"></div></section>';
+    var g = document.getElementById("plg");
+    var draw = function () {
+      g.innerHTML = OWN.filter(function (p) { return catSel === "Todos" || cat(p) === catSel; }).map(function (p, i) {
+        var f = p.ficha || {};
+        return '<a class="pc" href="#/p/' + p.slug + '"><span class="pc-t">' + esc([f.estado, p.year].filter(Boolean).join(" — ")) + "—<br>" + esc(p.place || "") + '</span><div class="ph"><img src="' + src(p, 1) + '" alt="' + esc(p.title) + '" loading="' + (i < 6 ? "eager" : "lazy") + '"></div><span class="pc-n">' + esc(p.title) + ".</span></a>";
+      }).join("");
+      app.querySelectorAll(".pl-l button").forEach(function (b) { b.classList.toggle("on", b.dataset.c === catSel); });
+    };
+    app.querySelectorAll(".pl-l button").forEach(function (b) { b.onclick = function () { catSel = b.dataset.c; draw(); }; });
     draw();
   }
 
@@ -84,7 +109,7 @@
   function projectRef(p, G, prev, next) {
     var f = p.ficha || {}, kind = p.type.split(" · ")[1] || p.type;
     var l = [["Ubicación", p.place], ["Fecha", p.year], ["Superficie", f.sup], ["Estado", f.estado]].filter(function (r) { return r[1]; });
-    var r = [["Arquitectos", f.arq], ["Estructura", f.struct]].filter(function (x) { return x[1]; });
+    var r = [["Arquitectos", f.arq], ["Proyecto", f.autor], ["Mi rol", f.rol], ["Estructura", f.struct], ["Contexto", f.contexto]].filter(function (x) { return x[1]; });
     var li = function (a) { return a.map(function (x) { return "<div>" + x[0] + ": " + esc(x[1]) + "</div>"; }).join(""); };
     var blocks = p.bloques.map(function (b) {
       var one = b.imgs.length === 1;
@@ -95,7 +120,7 @@
       return '<div class="bq"><div class="bq-im jrow' + (one ? " one" : "") + '">' + figs + '</div><div class="bq-tx"><span class="bq-t">' + esc(b.t) + '</span><p>' + esc(b.p) + "</p></div></div>";
     }).join("");
     app.innerHTML =
-      '<section class="rf"><div class="rf-l"><a class="back" href="#/' + (isSvc(p) ? "planimetria" : "") + '">← ' + (isSvc(p) ? esc(S.title) : "Proyectos") + '</a></div>' +
+      '<section class="rf"><div class="rf-l"><a class="back" href="#/' + (isSvc(p) ? "planimetria" : "proyectos") + '">← ' + (isSvc(p) ? esc(S.title) : "Proyectos") + '</a></div>' +
       '<div class="rf-r"><div class="rf-h"><h1>' + esc(p.title) + '.</h1><span class="rf-k">' + esc([p.year, kind].filter(Boolean).join(" — ")) + "</span></div>" +
       '<div class="rf-f"><div>' + li(l) + "</div><div>" + li(r) + "</div></div>" + blocks +
       '<nav class="pager"><a href="#/p/' + prev.slug + '">← Anterior<small>' + esc(prev.title) + '</small></a><a class="r" href="#/p/' + next.slug + '">Siguiente →<small>' + esc(next.title) + "</small></a></nav></div></section>";
@@ -121,7 +146,7 @@
     if (p.rows) p.rows.forEach(function (r) { figs += '<div class="jrow' + (r.length === 1 ? " one" : "") + '">' + r.map(function (k) { return fig(k, r.length === 1); }).join("") + "</div>"; });
     else for (k = 1; k <= p.n; k++) figs += fig(k);
     app.innerHTML =
-      '<section class="pj"><div><a class="back" href="#/' + (isSvc(p) ? "planimetria" : "") + '">← ' + (isSvc(p) ? esc(S.title) : "Proyectos") + '</a><h1>' + esc(p.title) + "</h1>" +
+      '<section class="pj"><div><a class="back" href="#/' + (isSvc(p) ? "planimetria" : "proyectos") + '">← ' + (isSvc(p) ? esc(S.title) : "Proyectos") + '</a><h1>' + esc(p.title) + "</h1>" +
       '<dl class="ficha">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>" +
       '<div class="desc">' + (p.text || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div></section>" +
       '<section class="gallery">' + figs + "</section>" +
@@ -157,15 +182,18 @@
 
   function route() {
     var h = location.hash.replace(/^#\/?/, ""), parts = h.split("/");
-    closeLb(); hidePv();
+    closeLb(); hidePv(); stopHero();
+    document.body.classList.toggle("hp", parts[0] === "");
+    document.body.classList.toggle("fx", parts[0] === "" || parts[0] === "proyectos" || (parts[0] === "p" && !!parts[1]));
     if (parts[0] === "p" && parts[1]) project(parts[1]);
+    else if (parts[0] === "proyectos") proyectos();
     else if (parts[0] === "planimetria") planimetria();
     else if (parts[0] === "bim") bim();
     else if (parts[0] === "perfil") perfil();
     else if (parts[0] === "contacto") contacto();
     else home();
     var cp = parts[0] === "p" && P.find(function (q) { return q.slug === parts[1]; });
-    var on = ["perfil", "contacto", "bim", "planimetria"].indexOf(parts[0]) >= 0 ? parts[0] : (cp && isSvc(cp) ? "planimetria" : "proyectos");
+    var on = ["perfil", "contacto", "bim", "planimetria", "proyectos"].indexOf(parts[0]) >= 0 ? parts[0] : (cp ? (isSvc(cp) ? "planimetria" : "proyectos") : "");
     document.querySelectorAll("[data-nav]").forEach(function (a) { a.classList.toggle("on", a.dataset.nav === on); });
     window.scrollTo(0, 0);
   }
