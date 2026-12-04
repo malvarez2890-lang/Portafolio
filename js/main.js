@@ -109,7 +109,7 @@
   function perfil() {
     document.title = "Perfil — Matías Álvarez Cifuentes";
     app.innerHTML =
-      '<section class="page"><div><h1>Perfil</h1><p class="lead">' + esc(PR.intro) + "</p></div><div>" +
+      '<section class="page perfil"><div><h1>Perfil</h1><p class="lead">' + esc(PR.intro) + "</p></div><div>" +
       '<div class="block"><h2 class="hd">Experiencia</h2>' + PR.experience.map(function (e) {
         return '<div class="row"><div class="when">' + esc(e[0]) + "</div><div><b>" + esc(e[1]) + '</b> <span class="org">· ' + esc(e[2]) + "</span><p>" + esc(e[3]) + "</p></div></div>";
       }).join("") + "</div>" +

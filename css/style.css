@@ -195,3 +195,6 @@ a.work .go { font-weight: 500; }
 .desc p, .page .lead, .intro .lead, .sec .sl, .row p, .course p, a.work p {
   text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
+
+/* En el Perfil la justificación va sin guiones automáticos */
+.perfil .lead, .perfil .row p { hyphens: manual; -webkit-hyphens: manual; }
