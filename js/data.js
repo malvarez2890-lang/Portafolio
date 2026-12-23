@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "32";
+window.SITE_VERSION = "33";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -816,7 +816,7 @@ window.CONTACT = {
 
 // Sección "BIM + IA": trabajos del curso y trabajos personales (enlaces externos).
 window.BIM = {
-  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y cuatro herramientas propias: un visor de modelos IFC, un diseñador de muebles a medida, un planificador de proyectos y una plataforma de gestión por profesión.",
+  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y cinco aplicaciones propias: un visor de modelos IFC, un diseñador de muebles a medida, un planificador de proyectos, una plataforma de gestión por profesión y una plataforma de gestión de proyectos para un departamento de ingeniería hospitalaria.",
   course: {
     name: "Workshop BIM + Claude IA",
     org: "The BIM Co-Work",
@@ -860,6 +860,13 @@ window.BIM = {
       text: "Plataforma para crear un sistema de gestión adaptado a cada profesión en pocos minutos: eliges tu profesión, partes desde una plantilla y adaptas cada detalle, sin programar. La plantilla de arquitectura incluye proyectos, clientes, tareas, calendario y documentos.",
       img: "img/bim/spaziolabs.jpg",
       url: "https://spaziolabs.elbunkerservers.com/"
+    },
+    {
+      title: "Plataforma de gestión de proyectos",
+      sub: "Hospital Regional de Talca · presentación",
+      text: "Aplicación web para un departamento de ingeniería hospitalaria: reúne en un solo lugar los proyectos, sus documentos y el avance de obra. Ficha por proyecto (diseño, licitación, obra y cierre), documentos por especialidad, itemizado compilado, carta Gantt, seguimiento de avance con proyección de término, fotos de terreno, chat y un asistente. Desarrollada con apoyo de IA. La presentación usa pantallas con datos ficticios.",
+      img: "img/bim/plataforma-hrt.jpg",
+      url: "presentaciones/plataforma-gestion/"
     }
   ]
 };
