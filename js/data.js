@@ -1,5 +1,5 @@
 // Versión del contenido: súbela (ej. "2") cada vez que reemplaces imágenes con el mismo nombre, para que los navegadores no muestren copias antiguas.
-window.SITE_VERSION = "33";
+window.SITE_VERSION = "34";
 // Contenido del portafolio. Para agregar un proyecto, copia un bloque y sube sus imágenes a /img/<slug>/.
 // "wide": imágenes (1, 2, ...) que ocupan todo el ancho en la galería. "n" es la cantidad de imágenes (01.jpg, 02.jpg, ...). Las descripciones son opcionales.
 window.PROJECTS = [
@@ -816,7 +816,7 @@ window.CONTACT = {
 
 // Sección "BIM + IA": trabajos del curso y trabajos personales (enlaces externos).
 window.BIM = {
-  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y cinco aplicaciones propias: un visor de modelos IFC, un diseñador de muebles a medida, un planificador de proyectos, una plataforma de gestión por profesión y una plataforma de gestión de proyectos para un departamento de ingeniería hospitalaria.",
+  intro: "Mi trabajo con metodología BIM e inteligencia artificial: la entrega final del workshop BIM + Claude IA y seis aplicaciones propias: un visor de modelos IFC, un diseñador de muebles a medida, un planificador de proyectos, una plataforma de gestión por profesión, una plataforma de gestión de proyectos para un departamento de ingeniería hospitalaria y una app para ordenar colecciones de música.",
   course: {
     name: "Workshop BIM + Claude IA",
     org: "The BIM Co-Work",
@@ -867,6 +867,13 @@ window.BIM = {
       text: "Aplicación web para un departamento de ingeniería hospitalaria: reúne en un solo lugar los proyectos, sus documentos y el avance de obra. Ficha por proyecto (diseño, licitación, obra y cierre), documentos por especialidad, itemizado compilado, carta Gantt, seguimiento de avance con proyección de término, fotos de terreno, chat y un asistente. Desarrollada con apoyo de IA. La presentación usa pantallas con datos ficticios.",
       img: "img/bim/plataforma-hrt.jpg",
       url: "presentaciones/plataforma-gestion/"
+    },
+    {
+      title: "Surco",
+      sub: "App gratuita",
+      text: "Aplicación para guardar tu colección de vinilos, casetes y CD en el teléfono, ordenada y siempre a mano, y comparar precios en 14 tiendas de Chile. Se abre desde el navegador del teléfono, con un código QR, y tiene secciones de colección, radar, añadir discos, amigos y perfil.",
+      img: "img/bim/surco.jpg",
+      url: "https://surco.elbunkerservers.com/"
     }
   ]
 };
